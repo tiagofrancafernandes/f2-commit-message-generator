@@ -1,0 +1,87 @@
+/** @type {import('eslint').Linter.Config} */
+module.exports = {
+    root: true,
+
+    parser: '@typescript-eslint/parser',
+
+    parserOptions: {
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+        project: './tsconfig.json'
+    },
+
+    env: {
+        node: true,
+        es2020: true
+    },
+
+    plugins: ['@typescript-eslint', 'import'],
+
+    extends: [
+        'eslint:recommended',
+        'plugin:@typescript-eslint/recommended',
+        'plugin:import/recommended',
+        'plugin:import/typescript',
+        'prettier'
+    ],
+
+    settings: {
+        'import/resolver': {
+            typescript: {
+                project: './tsconfig.json'
+            }
+        }
+    },
+
+    rules: {
+        /*
+         |--------------------------------------------------------------------------
+         | Practical balance for VSCode Extension
+         |--------------------------------------------------------------------------
+         */
+
+        // Allow underscore-prefixed unused vars (intentional)
+        '@typescript-eslint/no-unused-vars': [
+            'warn',
+            {
+                argsIgnorePattern: '^_',
+                varsIgnorePattern: '^_'
+            }
+        ],
+
+        // Allow explicit any but warn
+        '@typescript-eslint/no-explicit-any': 'warn',
+
+        // Extensions frequently use console for debugging
+        'no-console': 'off',
+
+        // Prefer const always
+        'prefer-const': 'error',
+
+        // Disallow var
+        'no-var': 'error',
+
+        // Avoid accidental unawaited promises
+        '@typescript-eslint/no-floating-promises': 'warn',
+
+        // Import organization
+        'import/order': [
+            'warn',
+            {
+                groups: [
+                    'builtin',
+                    'external',
+                    'internal',
+                    ['parent', 'sibling', 'index']
+                ],
+                'newlines-between': 'always'
+            }
+        ]
+    },
+
+    ignorePatterns: [
+        'out',
+        'dist',
+        'node_modules'
+    ]
+};

@@ -1,0 +1,211 @@
+{
+    "name": "f2-commit-message",
+    "displayName": "F2 Commit Message Generator",
+    "description": "Generate Git commit messages using LLM via Ollama (Local, Cloud, or Custom endpoints)",
+    "version": "1.0.0",
+    "publisher": "tiago",
+    "icon": "assets/images/icon.png",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/tiagofrancafernandes/f2-commit-message-generator.git"
+    },
+    "homepage": "https://github.com/tiagofrancafernandes/f2-commit-message-generator",
+    "bugs": {
+        "url": "https://github.com/tiagofrancafernandes/f2-commit-message-generator/issues"
+    },
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.109.0"
+    },
+    "categories": [
+        "SCM Providers"
+    ],
+    "keywords": [
+        "git",
+        "commit",
+        "message",
+        "ollama",
+        "llm",
+        "ai",
+        "generator"
+    ],
+    "old.activationEvents": [
+        "onStartupFinished"
+    ],
+    "tiago.activationEvents": [
+        "onLanguage:git-commit"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "configuration": {
+            "type": "object",
+            "title": "F2 Commit Message",
+            "properties": {
+                "f2-commit-message.ollama.type": {
+                    "type": "string",
+                    "enum": [
+                        "local",
+                        "cloud",
+                        "custom",
+                        "custom_cloud"
+                    ],
+                    "default": "custom",
+                    "description": "Type of Ollama endpoint to use"
+                },
+                "f2-commit-message.ollama.model": {
+                    "type": "string",
+                    "default": "starcoder:1b",
+                    "description": "Ollama model to use for generating commit messages"
+                },
+                "f2-commit-message.ollama.language": {
+                    "type": "string",
+                    "default": "en_US",
+                    "description": "Language for commit messages"
+                },
+                "f2-commit-message.ollama.custom.endpoint": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Custom Ollama endpoint URL"
+                },
+                "f2-commit-message.ollama.custom.apiKey": {
+                    "type": "string",
+                    "default": "",
+                    "description": "API key for custom Ollama endpoint"
+                },
+                "f2-commit-message.ollama.custom.maxTokens": {
+                    "type": "number",
+                    "default": 300,
+                    "description": "Maximum tokens for custom endpoint"
+                },
+                "f2-commit-message.ollama.custom.temperature": {
+                    "type": "number",
+                    "default": 0.7,
+                    "minimum": 0,
+                    "maximum": 2,
+                    "description": "Temperature for custom endpoint"
+                },
+                "f2-commit-message.ollama.cloud.apiKey": {
+                    "type": "string",
+                    "default": "",
+                    "description": "API key for Ollama Cloud"
+                },
+                "f2-commit-message.ollama.cloud.maxTokens": {
+                    "type": "number",
+                    "default": 300,
+                    "description": "Maximum tokens for cloud endpoint"
+                },
+                "f2-commit-message.ollama.cloud.temperature": {
+                    "type": "number",
+                    "default": 0.7,
+                    "minimum": 0,
+                    "maximum": 2,
+                    "description": "Temperature for cloud endpoint"
+                },
+                "f2-commit-message.ollama.aditional_instructions": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Additional instructions for the LLM"
+                },
+                "f2-commit-message.ollama.generator": {
+                    "type": "string",
+                    "enum": [
+                        "basic_1_line",
+                        "advanced_1_line",
+                        "basic_multiline",
+                        "extended_multiline",
+                        "detailed_multiline"
+                    ],
+                    "default": "basic_multiline",
+                    "description": "Prompt generator mode"
+                },
+                "f2-commit-message.general.messageApproveMethod": {
+                    "type": "string",
+                    "enum": [
+                        "quick_pick",
+                        "message_file"
+                    ],
+                    "default": "quick_pick",
+                    "description": "Method for approving generated messages"
+                },
+                "f2-commit-message.general.enableDebug": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enable debug logging"
+                },
+                "f2-commit-message.general.requestTimeout": {
+                    "type": "number",
+                    "default": 30000,
+                    "description": "Request timeout in milliseconds"
+                },
+                "f2-commit-message.general.enableConventionalCommits": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Auto-detect conventional commit prefixes (feat|fix|refactor etc)"
+                },
+                "f2-commit-message.general.maxVariations": {
+                    "type": "number",
+                    "default": 3,
+                    "minimum": 1,
+                    "maximum": 5,
+                    "description": "Number of message variations to generate"
+                }
+            }
+        },
+        "commands": [
+            {
+                "command": "f2-commit-message.generate",
+                "title": "Generate Commit Message",
+                "category": "F2 Commit Message"
+            },
+            {
+                "command": "f2-commit-message.generateWithDiff",
+                "title": "Generate from Git Diff",
+                "category": "F2 Commit Message"
+            },
+            {
+                "command": "f2-commit-message.showSettings",
+                "title": "Open Settings",
+                "category": "F2 Commit Message"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "f2-commit-message.generate",
+                "key": "ctrl+shift+g",
+                "mac": "cmd+shift+g",
+                "when": "!terminalFocus"
+            }
+        ]
+    },
+    "scripts": {
+        "lint:fix": "eslint src --ext ts --fix",
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "vscode:package": "npx vsce package",
+        "build": "npm run vscode:prepublish && npm run vscode:package",
+        "pretest": "npm run compile && npm run lint",
+        "watch": "tsc -watch -p ./",
+        "lint": "eslint src --ext ts",
+        "test": "node ./out/test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/node": "^18.0.0",
+        "@types/vscode": "^1.109.0",
+        "@typescript-eslint/eslint-plugin": "^8.56.0",
+        "@typescript-eslint/parser": "^8.56.0",
+        "@vscode/vsce": "^3.7.1",
+        "eslint": "^8.57.1",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-import-resolver-typescript": "^4.4.4",
+        "eslint-plugin-import": "^2.32.0",
+        "prettier": "^3.8.1",
+        "typescript": "^5.0.0"
+    },
+    "files": [
+        "out",
+        "assets",
+        "package.json",
+        "README.md",
+        "LICENSE"
+    ]
+}

@@ -1,0 +1,31 @@
+{
+    "compilerOptions": {
+        "target": "ES2020",
+        "module": "commonjs",
+        "lib": ["ES2020"],
+        "types": ["node", "vscode"],
+        "rootDir": "./src",
+        "outDir": "./out",
+        /* Core strictness */
+        "strict": true,
+        /* Balanced adjustments */
+        "noUncheckedIndexedAccess": false,
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        /* Good safety rules */
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        /* Interop & tooling */
+        "esModuleInterop": true,
+        "moduleResolution": "node",
+        "resolveJsonModule": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true,
+        /* Output */
+        "declaration": true,
+        "declarationMap": true,
+        "sourceMap": true
+    },
+    "include": ["src/**/*"],
+    "exclude": ["node_modules", "out", "test"]
+}
